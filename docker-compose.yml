@@ -16,7 +16,7 @@ services:
         volumes:
             - shipping_data:/var/lib/postgresql/data
         networks:
-            - microservices-network
+            - shared-network
         healthcheck:
             test: ["CMD-SHELL", "pg_isready -U postgres"]
             interval: 10s
@@ -27,40 +27,35 @@ services:
     # ==========================================
 
     # Shipping Service
-#    shipping-svc:
-#        build:
-#            context: .
-#            dockerfile: shipping-svc/Dockerfile
-#        container_name: shipping-svc
-#        depends_on:
-#            shipping-db:
-#                condition: service_healthy
-#            kafka:
-#                condition: service_healthy
-#        ports:
-#            - "8081:8081"
-#        environment:
-#            # Database
-#            SPRING_DATASOURCE_URL: jdbc:postgresql://shipping-db:5432/shipping_db
-#            SPRING_DATASOURCE_USERNAME: postgres
-#            SPRING_DATASOURCE_PASSWORD: postgres
-#
-#            # Kafka
-#            SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-#
-#            # Application
-#            SPRING_PROFILES_ACTIVE: docker
-#            SERVER_PORT: 8081
-#
-#            # JVM
-#            JAVA_OPTS: >
-#                -XX:+UseContainerSupport
-#                -XX:MaxRAMPercentage=75.0
-#                -XX:InitialRAMPercentage=50.0
-#                -Djava.security.egd=file:/dev/./urandom
-#        networks:
-#            - microservices-network
-#        restart: unless-stopped
+    shipping-svc:
+        build: .
+        container_name: shipping-svc
+        depends_on:
+            shipping-db:
+                condition: service_healthy
+        ports:
+            - "8083:8082"
+        environment:
+            # Database
+            SPRING_DATASOURCE_URL: jdbc:postgresql://shipping-db:5432/shipping_db
+            SPRING_DATASOURCE_USERNAME: postgres
+            SPRING_DATASOURCE_PASSWORD: postgres
+
+            # Kafka
+            SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+            # Application
+            SPRING_PROFILES_ACTIVE: docker
+
+            # JVM
+            JAVA_OPTS: >
+                -XX:+UseContainerSupport
+                -XX:MaxRAMPercentage=75.0
+                -XX:InitialRAMPercentage=50.0
+                -Djava.security.egd=file:/dev/./urandom
+        networks:
+            - shared-network
+        restart: unless-stopped
 #        healthcheck:
 #            test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/actuator/health"]
 #            interval: 30s
@@ -69,8 +64,10 @@ services:
 #            start_period: 40s
 
 networks:
-    microservices-network:
+    shared-network:
         driver: bridge
+        external: true
+        name: microservices-network
 
 volumes:
     shipping_data:

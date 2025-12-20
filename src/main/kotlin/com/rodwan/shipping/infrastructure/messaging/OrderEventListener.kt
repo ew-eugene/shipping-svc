@@ -1,15 +1,14 @@
 package com.rodwan.shipping.infrastructure.messaging
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.rodwan.sharedkernel.domain.events.OrderPlacedEvent
 import com.rodwan.shipping.application.dto.AddressDto
 import com.rodwan.shipping.application.dto.CreateShipmentRequest
 import com.rodwan.shipping.application.dto.DimensionsDto
 import com.rodwan.shipping.application.dto.ShipmentItemDto
 import com.rodwan.shipping.application.dto.WeightDto
 import com.rodwan.shipping.application.services.ShipmentApplicationService
-import com.rodwan.shipping.sharedkernel.domain.events.OrderPlacedEvent
 import org.slf4j.LoggerFactory
-import org.springframework.context.event.EventListener
 import org.springframework.kafka.annotation.KafkaListener
 import org.springframework.kafka.support.Acknowledgment
 import org.springframework.kafka.support.KafkaHeaders
