@@ -34,7 +34,7 @@ services:
             shipping-db:
                 condition: service_healthy
         ports:
-            - "8083:8082"
+            - "8084:8084"
         environment:
             # Database
             SPRING_DATASOURCE_URL: jdbc:postgresql://shipping-db:5432/shipping_db
@@ -43,6 +43,7 @@ services:
 
             # Kafka
             SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+            SERVER_PORT: 8084
 
             # Application
             SPRING_PROFILES_ACTIVE: docker
