@@ -90,3 +90,9 @@ logging:
     level:
         root: WARN
         com.company: INFO
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health
