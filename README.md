@@ -37,3 +37,24 @@ boundary that:
 needs to be updated, leaving the core shipping business logic untouched.
 - **Enforces Invariants**: Validates that incoming data meets the specific requirements for fulfillment before it
 enters the inner domain layer.
+
+## 🧑‍💻 Local Development
+
+For active development, you can run the service directly in IntelliJ on **port 8083**:
+
+```bash
+# Clone the repository
+git clone https://github.com/Rodwan-Bakkar/shipping-svc.git
+cd shipping-svc
+# Start only PostgreSQL (no shipping-svc container)
+docker-compose up -d shipping-db
+```
+
+Then in **IntelliJ IDEA**:
+
+1. Open `shipping-svc` project
+2. Run the application
+3. Access at: http://localhost:8083
+
+> **_NOTE:_**  Ensure the Order Service infrastructure is up. It provisions the Kafka Broker required for event
+> consumption
