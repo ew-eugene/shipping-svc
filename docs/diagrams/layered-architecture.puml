@@ -1,0 +1,16 @@
+@startuml layered-architecture
+
+queue "\n\t Kafka Broker \t\n" as MB
+component "\t\t\t Application Layer \n\n (Use Cases, Application Services, Mappers, DTOs)" as C1
+component "\t\t\t\t\t Domain Layer \n\n (Aggregates, Entities, Value Objects, Events, Domain Services)" as C2
+component "Infrastructure Layer" as C3 {
+    component "\t\t\t Persistence \n\n (Repositories, Mappers, Persistence Entities)" as P
+    component "\t\t\t Messaging \n\n (Event Listeners, Anti-Corruption Layer)" as ACL
+}
+
+MB -Down--> ACL
+C1 ---> C2
+C2 ---> P
+ACL ---> C1
+
+@enduml
