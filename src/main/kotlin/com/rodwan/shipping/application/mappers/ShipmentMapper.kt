@@ -39,6 +39,7 @@ class ShipmentMapper {
             state = dto.state,
             country = dto.country,
             postalCode = dto.postalCode,
+            apartmentNumber = dto.apartmentNumber?.takeIf { it.isNotBlank() },
         )
 
     fun toWeight(dto: WeightDto): Weight =
@@ -62,6 +63,7 @@ class ShipmentMapper {
             state = address.state,
             country = address.country,
             postalCode = address.postalCode,
+            apartmentNumber = address.apartmentNumber,
         )
 
     private fun toShipmentItemDto(item: ShipmentItem): ShipmentItemDto =

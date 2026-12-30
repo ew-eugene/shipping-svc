@@ -15,4 +15,6 @@ data class AddressEmbeddable(
     val country: String,
     @Column(name = "postal_code", length = 20)
     val postalCode: String,
+    @Column(name = "apartment_number", length = 50)
+    val apartmentNumber: String? = null,
 )
