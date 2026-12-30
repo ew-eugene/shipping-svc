@@ -18,6 +18,11 @@ java {
 
 repositories {
     mavenCentral()
+    maven("https://jitpack.io") {
+        content {
+            includeGroup("com.github.ew-eugene")
+        }
+    }
 }
 
 dependencies {
@@ -30,7 +35,7 @@ dependencies {
     implementation("org.springframework.kafka:spring-kafka")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 
-    implementation("io.github.rodwan-bakkar:shared-kernel:0.1.1")
+    implementation("com.github.ew-eugene:shared-kernel:8cd690e8d8a6d117325f0b5ebbfc2ff8a3e8c281")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")

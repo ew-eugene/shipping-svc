@@ -38,6 +38,10 @@ class ShipmentEntity(
         AttributeOverride(name = "state", column = Column(name = "shipping_address_state")),
         AttributeOverride(name = "country", column = Column(name = "shipping_address_country")),
         AttributeOverride(name = "postalCode", column = Column(name = "shipping_address_postal_code")),
+        AttributeOverride(
+            name = "apartmentNumber",
+            column = Column(name = "shipping_address_apartment_number", length = 50),
+        ),
     )
     val shippingAddress: AddressEmbeddable,
     // Weight (Value Object)

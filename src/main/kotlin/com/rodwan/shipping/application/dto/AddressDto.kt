@@ -6,4 +6,5 @@ data class AddressDto(
     val state: String,
     val country: String,
     val postalCode: String,
+    val apartmentNumber: String? = null,
 )

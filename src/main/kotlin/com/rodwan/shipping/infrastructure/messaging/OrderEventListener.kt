@@ -73,6 +73,7 @@ class OrderEventListener(
                     state = event.shippingAddress.state,
                     country = event.shippingAddress.country,
                     postalCode = event.shippingAddress.postalCode,
+                    apartmentNumber = event.shippingAddress.apartmentNumber,
                 ),
             items =
                 event.items.map {
